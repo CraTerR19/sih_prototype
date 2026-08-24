@@ -263,6 +263,9 @@ Navigate to **[http://localhost:8000](http://localhost:8000)** in your browser t
 
 Run the automated test suites to verify 100% end-to-end functionality:
 
+powershell -ExecutionPolicy Bypass -File .\start.ps1
+
+
 ```bash
 # 1. Backend Hub & Multi-Role Integration Tests (50 checks)
 cd backend

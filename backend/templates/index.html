@@ -1,53 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TIDE — Trusted Intelligent Digital Ecosystem Registry</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <style>
         /* ── Modern Design System & CSS Variables ──────────────────────── */
         :root {
-            --bg-primary: #0a0d14;
-            --bg-secondary: #111726;
-            --bg-card: rgba(18, 26, 43, 0.75);
-            --bg-card-hover: rgba(26, 37, 60, 0.85);
-            --bg-glass: rgba(18, 26, 43, 0.6);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-focus: #00d2ff;
-            
-            --text-primary: #f0f6fc;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            
-            --accent-cyan: #00f2fe;
-            --accent-blue: #4facfe;
-            --accent-green: #10b981;
-            --accent-amber: #f59e0b;
-            --accent-red: #ef4444;
-            --accent-purple: #8b5cf6;
-            --accent-teal: #14b8a6;
-            
-            --gradient-ocean: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-            --gradient-emerald: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            --gradient-amber: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            --gradient-crimson: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-            --gradient-purple: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
-            --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
-            
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-            --shadow-glow-cyan: 0 0 24px rgba(0, 242, 254, 0.25);
-            --shadow-glow-green: 0 0 24px rgba(16, 185, 129, 0.25);
+            --bg-primary: #f0f4f8;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-card-hover: rgba(255, 255, 255, 1);
+            --bg-glass: rgba(255, 255, 255, 0.75);
+            --border-color: rgba(0, 0, 0, 0.09);
+            --border-focus: #0284c7;
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+
+            --accent-cyan: #0284c7;
+            --accent-blue: #3b82f6;
+            --accent-green: #059669;
+            --accent-amber: #d97706;
+            --accent-red: #dc2626;
+            --accent-purple: #7c3aed;
+            --accent-teal: #0d9488;
+
+            --gradient-ocean: linear-gradient(135deg, #0284c7 0%, #3b82f6 100%);
+            --gradient-emerald: linear-gradient(135deg, #059669 0%, #047857 100%);
+            --gradient-amber: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            --gradient-crimson: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            --gradient-purple: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+            --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 250, 252, 0.6) 100%);
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --shadow-glow-cyan: 0 0 24px rgba(2, 132, 199, 0.15);
+            --shadow-glow-green: 0 0 24px rgba(5, 150, 105, 0.15);
             --radius-sm: 8px;
             --radius-md: 14px;
             --radius-lg: 20px;
         }
 
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg-primary);
@@ -57,16 +66,16 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(79, 172, 254, 0.06) 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(5, 150, 105, 0.03) 0%, transparent 50%);
             background-attachment: fixed;
         }
 
         /* ── Top Navigation Bar ────────────────────────────────────────── */
         .navbar {
-            background: rgba(10, 13, 20, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
@@ -77,8 +86,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
+            box-shadow: var(--shadow-sm);
         }
-        
+
         .brand {
             display: flex;
             align-items: center;
@@ -86,7 +96,7 @@
             cursor: pointer;
             text-decoration: none;
         }
-        
+
         .brand-logo {
             width: 38px;
             height: 38px;
@@ -98,7 +108,7 @@
             font-size: 20px;
             box-shadow: var(--shadow-glow-cyan);
         }
-        
+
         .brand-text h1 {
             font-size: 17px;
             font-weight: 700;
@@ -107,7 +117,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        
+
         .brand-text p {
             font-size: 11px;
             color: var(--text-muted);
@@ -118,7 +128,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(0, 0, 0, 0.03);
             border: 1px solid var(--border-color);
             padding: 4px;
             border-radius: 12px;
@@ -142,14 +152,14 @@
 
         .nav-tab:hover {
             color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.05);
         }
 
         .nav-tab.active {
             background: var(--gradient-ocean);
-            color: #06111e;
+            color: #ffffff;
             font-weight: 600;
-            box-shadow: 0 2px 10px rgba(0, 242, 254, 0.3);
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.25);
         }
 
         .nav-actions {
@@ -166,7 +176,7 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: 500;
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(0, 0, 0, 0.04);
             border: 1px solid var(--border-color);
         }
 
@@ -176,9 +186,21 @@
             border-radius: 50%;
             display: inline-block;
         }
-        .status-dot.green { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
-        .status-dot.red { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
-        .status-dot.amber { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+
+        .status-dot.green {
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .status-dot.red {
+            background: var(--accent-red);
+            box-shadow: 0 0 8px var(--accent-red);
+        }
+
+        .status-dot.amber {
+            background: var(--accent-amber);
+            box-shadow: 0 0 8px var(--accent-amber);
+        }
 
         /* ── Layout & View Management ──────────────────────────────────── */
         .main-container {
@@ -199,8 +221,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ── Portal Selector (Landing / Login Hub) ──────────────────────── */
@@ -470,13 +499,13 @@
 
         td {
             padding: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
             color: var(--text-primary);
             vertical-align: middle;
         }
 
         tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(0, 0, 0, 0.02);
         }
 
         /* ── Badges ────────────────────────────────────────────────────── */
@@ -492,28 +521,35 @@
             text-transform: uppercase;
         }
 
-        .badge.active, .badge.verified, .badge.healthy {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.3);
+        .badge.active,
+        .badge.verified,
+        .badge.healthy {
+            background: rgba(5, 150, 105, 0.12);
+            color: #047857;
+            border: 1px solid rgba(5, 150, 105, 0.3);
         }
 
-        .badge.proposed, .badge.pending {
-            background: rgba(0, 242, 254, 0.12);
-            color: var(--accent-cyan);
-            border: 1px solid rgba(0, 242, 254, 0.25);
+        .badge.proposed,
+        .badge.pending {
+            background: rgba(2, 132, 199, 0.1);
+            color: #0369a1;
+            border: 1px solid rgba(2, 132, 199, 0.25);
         }
 
-        .badge.frozen, .badge.revoked, .badge.degraded {
-            background: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.3);
+        .badge.frozen,
+        .badge.revoked,
+        .badge.degraded {
+            background: rgba(220, 38, 38, 0.1);
+            color: #b91c1c;
+            border: 1px solid rgba(220, 38, 38, 0.3);
         }
 
-        .badge.at_risk, .badge.reverified, .badge.investigating {
-            background: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.3);
+        .badge.at_risk,
+        .badge.reverified,
+        .badge.investigating {
+            background: rgba(217, 119, 6, 0.1);
+            color: #b45309;
+            border: 1px solid rgba(217, 119, 6, 0.3);
         }
 
         /* ── Buttons ───────────────────────────────────────────────────── */
@@ -545,20 +581,20 @@
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.04);
             color: var(--text-primary);
             border-color: var(--border-color);
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 0, 0, 0.15);
         }
 
         .btn-danger {
-            background: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(220, 38, 38, 0.08);
+            color: #b91c1c;
+            border-color: rgba(220, 38, 38, 0.3);
         }
 
         .btn-danger:hover {
@@ -567,9 +603,9 @@
         }
 
         .btn-success {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(5, 150, 105, 0.08);
+            color: #047857;
+            border-color: rgba(5, 150, 105, 0.3);
         }
 
         .btn-success:hover {
@@ -599,8 +635,8 @@
         .form-control {
             width: 100%;
             padding: 10px 14px;
-            background: rgba(10, 13, 20, 0.6);
-            border: 1px solid var(--border-color);
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.15);
             border-radius: 8px;
             color: var(--text-primary);
             font-family: inherit;
@@ -611,7 +647,7 @@
 
         .form-control:focus {
             border-color: var(--border-focus);
-            box-shadow: 0 0 0 2px rgba(0, 242, 254, 0.15);
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12);
         }
 
         textarea.form-control {
@@ -621,8 +657,8 @@
 
         /* ── Demo Runner Bar (Floating / Bottom Action) ────────────────── */
         .demo-bar {
-            background: rgba(17, 23, 38, 0.95);
-            border: 1px solid rgba(0, 242, 254, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(2, 132, 199, 0.25);
             border-radius: var(--radius-md);
             padding: 14px 20px;
             margin-bottom: 24px;
@@ -642,7 +678,7 @@
         }
 
         .scene-btn {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.04);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
             padding: 6px 12px;
@@ -655,7 +691,7 @@
         .scene-btn:hover {
             color: var(--accent-cyan);
             border-color: var(--accent-cyan);
-            background: rgba(0, 242, 254, 0.08);
+            background: rgba(2, 132, 199, 0.08);
         }
 
         /* ── Modal ─────────────────────────────────────────────────────── */
@@ -685,25 +721,32 @@
             max-width: 540px;
             width: 100%;
             padding: 28px;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
             animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @keyframes modalPop {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         /* ── Certificate Preview ───────────────────────────────────────── */
         .cert-box {
-            background: linear-gradient(135deg, #0e1e38 0%, #081224 100%);
-            border: 2px solid #00f2fe;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid #3b82f6;
             border-radius: 12px;
             padding: 24px;
             text-align: center;
             position: relative;
             margin: 16px 0;
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
         }
 
         .cert-seal {
@@ -723,17 +766,181 @@
             font-size: 11.5px;
             padding: 2px 6px;
             border-radius: 4px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(2, 132, 199, 0.08);
             color: var(--accent-cyan);
         }
 
         /* ── Responsive adjustments ────────────────────────────────────── */
         @media (max-width: 900px) {
-            .grid-2 { grid-template-columns: 1fr; }
-            .nav-roles { display: none; }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-roles {
+                display: none;
+            }
+        }
+
+        /* ── Login Modal ────────────────────────────────────────────────── */
+        .login-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-modal-backdrop.active {
+            display: flex;
+        }
+
+        .login-box {
+            background: #ffffff;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .login-header {
+            padding: 28px 28px 20px;
+            background: var(--login-gradient, var(--gradient-ocean));
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+
+        .login-header .login-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .login-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .login-header p {
+            font-size: 12.5px;
+            opacity: 0.85;
+        }
+
+        .login-body {
+            padding: 24px 28px 28px;
+        }
+
+        .login-cred-hint {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            font-size: 12.5px;
+            color: #0369a1;
+        }
+
+        .login-cred-hint strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            color: #0284c7;
+        }
+
+        .login-cred-hint .cred-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3px;
+        }
+
+        .login-cred-hint .cred-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            background: #e0f2fe;
+            padding: 1px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            user-select: all;
+        }
+
+        .login-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        .login-error.visible {
+            display: block;
+        }
+
+        .login-body .form-group label {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 11px;
+            background: var(--login-gradient, var(--gradient-ocean));
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .btn-login:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .login-cancel {
+            width: 100%;
+            text-align: center;
+            margin-top: 12px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .login-cancel:hover {
+            color: var(--accent-red);
+        }
+
+        /* logged-in indicator tag in navbar */
+        .user-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(5, 150, 105, 0.1);
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            color: #047857;
         }
     </style>
 </head>
+
 <body>
 
     <!-- ── Top Navigation Bar ────────────────────────────────────────── -->
@@ -747,19 +954,19 @@
         </div>
 
         <nav class="nav-roles">
-            <button class="nav-tab active" id="tab-portal_select" onclick="switchRole('portal_select')">
+            <button class="nav-tab active" id="tab-portal_select" onclick="handleLogout()">
                 <span>🔀</span> Role Switcher
             </button>
-            <button class="nav-tab" id="tab-admin" onclick="switchRole('admin')">
+            <button class="nav-tab" id="tab-admin" onclick="navTabLogin('admin')">
                 <span>🏛️</span> Admin
             </button>
-            <button class="nav-tab" id="tab-project_owner" onclick="switchRole('project_owner')">
+            <button class="nav-tab" id="tab-project_owner" onclick="navTabLogin('project_owner')">
                 <span>🌿</span> Project Owner
             </button>
-            <button class="nav-tab" id="tab-buyer" onclick="switchRole('buyer')">
+            <button class="nav-tab" id="tab-buyer" onclick="navTabLogin('buyer')">
                 <span>💼</span> Buyer Marketplace
             </button>
-            <button class="nav-tab" id="tab-community" onclick="switchRole('community')">
+            <button class="nav-tab" id="tab-community" onclick="navTabLogin('community')">
                 <span>👥</span> Community
             </button>
         </nav>
@@ -768,6 +975,12 @@
             <div class="role-pill" id="active-role-display">
                 <span class="status-dot green"></span>
                 <span id="role-name-text">Portal Gateway</span>
+            </div>
+            <div class="user-tag" id="logged-in-user-tag" style="display:none;">
+                <span id="logged-in-user-name"></span>
+                <button onclick="handleLogout()"
+                    style="background:none;border:none;cursor:pointer;color:#dc2626;font-size:13px;padding:0;font-weight:700;"
+                    title="Logout">✕ Logout</button>
             </div>
             <button class="btn btn-secondary btn-sm" onclick="refreshDashboardData()">
                 ↻ Sync
@@ -782,7 +995,8 @@
         <div class="demo-bar">
             <div>
                 <strong style="font-size: 13px; color: var(--accent-cyan);">🎬 6-Scene Continuous MRV Story:</strong>
-                <span style="font-size: 12px; color: var(--text-muted); margin-left: 6px;">Live trigger end-to-end verification arc</span>
+                <span style="font-size: 12px; color: var(--text-muted); margin-left: 6px;">Live trigger end-to-end
+                    verification arc</span>
             </div>
             <div class="demo-scenes">
                 <button class="scene-btn" onclick="runDemoScene(1)">1. Healthy Plot</button>
@@ -802,7 +1016,7 @@
                 <div class="hero-badge">Verified Living Carbon Ecosystem</div>
                 <h2 class="hero-title">Select Your <span>TIDE Portal</span> to Enter</h2>
                 <p class="hero-subtitle">
-                    Continuous multi-stream MRV fusing Sentinel-2 satellite imagery, on-ground IoT sensors, 
+                    Continuous multi-stream MRV fusing Sentinel-2 satellite imagery, on-ground IoT sensors,
                     and local community ground-truth into smart living carbon assets.
                 </p>
             </div>
@@ -813,7 +1027,8 @@
                     <div>
                         <div class="portal-icon">🏛️</div>
                         <h3>Government / Admin</h3>
-                        <p>Registry authority oversight, confidence threshold policy controls, and manual audit freeze/reverification overrides.</p>
+                        <p>Registry authority oversight, confidence threshold policy controls, and manual audit
+                            freeze/reverification overrides.</p>
                         <ul class="portal-features">
                             <li>System-wide registry telemetry</li>
                             <li>Confidence threshold manager</li>
@@ -821,7 +1036,7 @@
                             <li>Oracle & audit trail inspection</li>
                         </ul>
                     </div>
-                    <button class="btn btn-primary" style="width: 100%;" onclick="switchRole('admin')">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openLoginModal('admin')">
                         Enter Admin Portal →
                     </button>
                 </div>
@@ -831,7 +1046,8 @@
                     <div>
                         <div class="portal-icon">🌿</div>
                         <h3>Project Developer</h3>
-                        <p>Plot registration, live IoT ground station telemetry, Digital Carbon Twin monitoring, and conservative minting.</p>
+                        <p>Plot registration, live IoT ground station telemetry, Digital Carbon Twin monitoring, and
+                            conservative minting.</p>
                         <ul class="portal-features">
                             <li>Plot boundaries & acreage</li>
                             <li>IoT ground sensor trust score</li>
@@ -839,7 +1055,7 @@
                             <li>Living Credit issuance engine</li>
                         </ul>
                     </div>
-                    <button class="btn btn-primary" style="width: 100%;" onclick="switchRole('project_owner')">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openLoginModal('project_owner')">
                         Enter Developer Portal →
                     </button>
                 </div>
@@ -849,7 +1065,8 @@
                     <div>
                         <div class="portal-icon">💼</div>
                         <h3>Buyer & Marketplace</h3>
-                        <p>Discover auditable living credits, inspect Proof-of-Permanence evidence trails, transfer, and permanently retire offsets.</p>
+                        <p>Discover auditable living credits, inspect Proof-of-Permanence evidence trails, transfer, and
+                            permanently retire offsets.</p>
                         <ul class="portal-features">
                             <li>Living credit batch explorer</li>
                             <li>Proof-of-Permanence trail</li>
@@ -857,7 +1074,7 @@
                             <li>Corporate offset retirement certs</li>
                         </ul>
                     </div>
-                    <button class="btn btn-primary" style="width: 100%;" onclick="switchRole('buyer')">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openLoginModal('buyer')">
                         Enter Marketplace →
                     </button>
                 </div>
@@ -867,7 +1084,8 @@
                     <div>
                         <div class="portal-icon">👥</div>
                         <h3>Community Reporter</h3>
-                        <p>Local fisherfolk & warden field reporting, geotagged photographic evidence upload, and community verification incentives.</p>
+                        <p>Local fisherfolk & warden field reporting, geotagged photographic evidence upload, and
+                            community verification incentives.</p>
                         <ul class="portal-features">
                             <li>Geotagged anomaly alert filing</li>
                             <li>Photo evidence IPFS hashing</li>
@@ -875,7 +1093,7 @@
                             <li>Public transparency feed</li>
                         </ul>
                     </div>
-                    <button class="btn btn-primary" style="width: 100%;" onclick="switchRole('community')">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openLoginModal('community')">
                         Enter Community Portal →
                     </button>
                 </div>
@@ -908,7 +1126,7 @@
                 <div class="kpi-card">
                     <div class="kpi-label">Active Living Credits <span>🌱</span></div>
                     <div class="kpi-value" id="admin-kpi-active" style="color: var(--accent-green);">0 t</div>
-                    <div class="kpi-sub">Verified $C_{lower}$ tradable</div>
+                    <div class="kpi-sub">Verified tradable</div>
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-label">Frozen Credits <span>❄️</span></div>
@@ -933,21 +1151,24 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div>
                                 <strong>Backend Hub (M5)</strong>
-                                <div style="font-size: 11.5px; color: var(--text-muted);">Port 8000 — SQLite & Orchestration</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Port 8000 — SQLite &
+                                    Orchestration</div>
                             </div>
                             <span class="badge active" id="admin-srv-backend">ONLINE</span>
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div>
                                 <strong>AI / ML Intelligence (M1)</strong>
-                                <div style="font-size: 11.5px; color: var(--text-muted);">Port 8001 — Carbon & Anomaly Estimation</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Port 8001 — Carbon & Anomaly
+                                    Estimation</div>
                             </div>
                             <span class="badge" id="admin-srv-ai">CHECKING</span>
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div>
                                 <strong>Digital Twin & GIS Engine (M2)</strong>
-                                <div style="font-size: 11.5px; color: var(--text-muted);">Port 8002 — Satellite & Temporal History</div>
+                                <div style="font-size: 11.5px; color: var(--text-muted);">Port 8002 — Satellite &
+                                    Temporal History</div>
                             </div>
                             <span class="badge" id="admin-srv-twin">CHECKING</span>
                         </div>
@@ -961,25 +1182,32 @@
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 14px;">
                         <div>
-                            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
                                 <span>Mint Threshold (Score ≥)</span>
                                 <strong id="admin-thresh-mint" style="color: var(--accent-green);">85.0%</strong>
                             </div>
-                            <div style="background: rgba(255,255,255,0.06); height: 6px; border-radius: 3px;">
-                                <div style="background: var(--accent-green); height: 100%; width: 85%; border-radius: 3px;"></div>
+                            <div style="background: rgba(0,0,0,0.07); height: 6px; border-radius: 3px;">
+                                <div
+                                    style="background: var(--accent-green); height: 100%; width: 85%; border-radius: 3px;">
+                                </div>
                             </div>
                         </div>
                         <div>
-                            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
-                                <span>Automatic Freeze Trigger (Score <)</span>
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                                <span>Automatic Freeze Trigger (Score &lt;)</span>
                                 <strong id="admin-thresh-freeze" style="color: var(--accent-red);">60.0%</strong>
                             </div>
-                            <div style="background: rgba(255,255,255,0.06); height: 6px; border-radius: 3px;">
-                                <div style="background: var(--accent-red); height: 100%; width: 60%; border-radius: 3px;"></div>
+                            <div style="background: rgba(0,0,0,0.07); height: 6px; border-radius: 3px;">
+                                <div
+                                    style="background: var(--accent-red); height: 100%; width: 60%; border-radius: 3px;">
+                                </div>
                             </div>
                         </div>
                         <p style="font-size: 11.5px; color: var(--text-muted);">
-                            Policy Rule: If ecological health degrades below freeze threshold, smart contract automatically locks credit transfers.
+                            Policy Rule: If ecological health degrades below freeze threshold, smart contract
+                            automatically locks credit transfers.
                         </p>
                     </div>
                 </div>
@@ -998,7 +1226,7 @@
                                 <th>Credit ID</th>
                                 <th>Plot ID</th>
                                 <th>Estimate</th>
-                                <th>Creditable ($C_{lower}$)</th>
+                                <th>Creditable (C<sub>lower</sub>)</th>
                                 <th>MRV Score</th>
                                 <th>Living Status</th>
                                 <th>Evidence Hash</th>
@@ -1006,7 +1234,10 @@
                             </tr>
                         </thead>
                         <tbody id="admin-credits-tbody">
-                            <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Loading credits...</td></tr>
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: var(--text-muted);">Loading credits...
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1032,7 +1263,10 @@
                             </tr>
                         </thead>
                         <tbody id="admin-reports-tbody">
-                            <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Loading community reports...</td></tr>
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading community
+                                    reports...</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1046,7 +1280,8 @@
             <div class="dash-header">
                 <div class="dash-title-group">
                     <h2>🌿 Project Developer & Field Officer Portal</h2>
-                    <p>Manage coastal conservation plots, real-time IoT sensors, and continuous conservative minting.</p>
+                    <p>Manage coastal conservation plots, real-time IoT sensors, and continuous conservative minting.
+                    </p>
                 </div>
                 <button class="btn btn-primary btn-sm" onclick="openNewPlotModal()">
                     + Register New Plot
@@ -1090,21 +1325,29 @@
                         <span class="badge active">Trust: 96/100</span>
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12.5px;">
-                        <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px;">
+                        <div
+                            style="background: rgba(0,0,0,0.04); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color);">
                             <span style="color: var(--text-muted);">Salinity</span>
-                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-cyan);" id="dev-iot-sal">14.0 ppt</div>
+                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-cyan);" id="dev-iot-sal">
+                                14.0 ppt</div>
                         </div>
-                        <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px;">
+                        <div
+                            style="background: rgba(0,0,0,0.04); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color);">
                             <span style="color: var(--text-muted);">pH Level</span>
-                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-green);" id="dev-iot-ph">7.8</div>
+                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-green);" id="dev-iot-ph">
+                                7.8</div>
                         </div>
-                        <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px;">
+                        <div
+                            style="background: rgba(0,0,0,0.04); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color);">
                             <span style="color: var(--text-muted);">Temperature</span>
-                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-amber);" id="dev-iot-temp">28.5 °C</div>
+                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-amber);"
+                                id="dev-iot-temp">28.5 °C</div>
                         </div>
-                        <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px;">
+                        <div
+                            style="background: rgba(0,0,0,0.04); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color);">
                             <span style="color: var(--text-muted);">Water Level</span>
-                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-blue);" id="dev-iot-water">1.1 m</div>
+                            <div style="font-size: 16px; font-weight: 700; color: var(--accent-blue);"
+                                id="dev-iot-water">1.1 m</div>
                         </div>
                     </div>
                 </div>
@@ -1135,9 +1378,10 @@
             <div class="panel" style="margin-bottom: 24px;">
                 <div class="panel-header">
                     <h3>🔬 Continuous MRV Carbon Estimation & Minting Pipeline</h3>
-                    <span style="font-size: 12px; color: var(--text-muted);">Verra VM0007 Conservative Lower Bound</span>
+                    <span style="font-size: 12px; color: var(--text-muted);">Verra VM0007 Conservative Lower
+                        Bound</span>
                 </div>
-                
+
                 <div class="grid-2">
                     <div>
                         <div class="form-group">
@@ -1145,8 +1389,9 @@
                                 <span>Simulate Satellite NDVI Input</span>
                                 <strong id="dev-slider-val" style="color: var(--accent-cyan);">0.38</strong>
                             </label>
-                            <input type="range" class="form-control" id="dev-ndvi-slider" min="0.10" max="0.65" step="0.01" value="0.38"
-                                   oninput="document.getElementById('dev-slider-val').textContent = this.value">
+                            <input type="range" class="form-control" id="dev-ndvi-slider" min="0.10" max="0.65"
+                                step="0.01" value="0.38"
+                                oninput="document.getElementById('dev-slider-val').textContent = this.value">
                         </div>
 
                         <div style="display: flex; gap: 10px; margin-bottom: 16px;">
@@ -1159,17 +1404,20 @@
                         </div>
                     </div>
 
-                    <div style="background: rgba(10, 13, 20, 0.7); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px;" id="dev-mrv-output">
+                    <div style="background: rgba(0, 0, 0, 0.04); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px;"
+                        id="dev-mrv-output">
                         // Output from Continuous MRV Engine will stream here...<br>
-                        Click "Run AI Estimation" above to calculate creditable $C_{lower}$.
+                        Click "Run AI Estimation" above to calculate creditable C<sub>lower</sub>.
                     </div>
                 </div>
 
                 <!-- Conservative Minting Action -->
-                <div style="border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div
+                    style="border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                     <div>
                         <strong>Ready to Issue Living Carbon Credit Batch?</strong>
-                        <div style="font-size: 12px; color: var(--text-muted);">Mints conservative lower-bound quantity per Verra VM0007 methodology.</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Mints conservative lower-bound quantity
+                            per Verra VM0007 methodology.</div>
                     </div>
                     <button class="btn btn-success" id="btn-mint-credit" onclick="mintCurrentEstimate()">
                         🌱 Mint Verified Living Credit Batch
@@ -1196,7 +1444,10 @@
                             </tr>
                         </thead>
                         <tbody id="dev-obs-tbody">
-                            <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Loading observations...</td></tr>
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading
+                                    observations...</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1210,7 +1461,8 @@
             <div class="dash-header">
                 <div class="dash-title-group">
                     <h2>💼 ESG Corporate Buyer & Marketplace</h2>
-                    <p>Inspect auditable Living Carbon Credits with real-time Proof-of-Permanence and retire offsets.</p>
+                    <p>Inspect auditable Living Carbon Credits with real-time Proof-of-Permanence and retire offsets.
+                    </p>
                 </div>
             </div>
 
@@ -1231,18 +1483,25 @@
                     </div>
                     <div style="font-size: 13px; line-height: 1.6; color: var(--text-secondary);">
                         <p style="margin-bottom: 12px;">
-                            Unlike static one-time carbon credits, every <strong>TIDE Living Credit</strong> is continuously backed by real ecological telemetry:
+                            Unlike static one-time carbon credits, every <strong>TIDE Living Credit</strong> is
+                            continuously backed by real ecological telemetry:
                         </p>
                         <ul style="list-style: none; margin-bottom: 16px;">
-                            <li style="margin-bottom: 6px;">🛰️ <strong>Sentinel-2 Satellite:</strong> Multi-temporal NDVI monitoring</li>
-                            <li style="margin-bottom: 6px;">📡 <strong>IoT Edge Station:</strong> Real-time salinity, pH & water table validation</li>
-                            <li style="margin-bottom: 6px;">👥 <strong>Community Ground-Truth:</strong> Geotagged photographic consensus</li>
-                            <li style="margin-bottom: 6px;">⛓️ <strong>Smart Contract Rule:</strong> Automated transfer freeze on degradation</li>
+                            <li style="margin-bottom: 6px;">🛰️ <strong>Sentinel-2 Satellite:</strong> Multi-temporal
+                                NDVI monitoring</li>
+                            <li style="margin-bottom: 6px;">📡 <strong>IoT Edge Station:</strong> Real-time salinity, pH
+                                & water table validation</li>
+                            <li style="margin-bottom: 6px;">👥 <strong>Community Ground-Truth:</strong> Geotagged
+                                photographic consensus</li>
+                            <li style="margin-bottom: 6px;">⛓️ <strong>Smart Contract Rule:</strong> Automated transfer
+                                freeze on degradation</li>
                         </ul>
-                        <div style="background: rgba(0, 242, 254, 0.06); border: 1px solid rgba(0, 242, 254, 0.2); padding: 12px; border-radius: 8px;">
+                        <div
+                            style="background: rgba(2, 132, 199, 0.06); border: 1px solid rgba(2, 132, 199, 0.2); padding: 12px; border-radius: 8px;">
                             <span style="color: var(--accent-cyan); font-weight: 600;">Verra VM0007 Compliance:</span>
                             <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
-                                $C_{lower} = C_{estimate} - 1.645\sigma$ ensures 90% conservative confidence.
+                                C<sub>lower</sub> = C<sub>estimate</sub> &minus; 1.645&sigma; ensures 90% conservative
+                                confidence.
                             </div>
                         </div>
                     </div>
@@ -1264,7 +1523,10 @@
                                 </tr>
                             </thead>
                             <tbody id="buyer-retirements-tbody">
-                                <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No retirements logged yet.</td></tr>
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: var(--text-muted);">No retirements
+                                        logged yet.</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1292,7 +1554,8 @@
                     <form id="community-report-form" onsubmit="handleReportSubmit(event)">
                         <div class="form-group">
                             <label>Your Name / Coastal Ward ID</label>
-                            <input type="text" class="form-control" id="rep-name" required placeholder="e.g. Ramesh K. (Pichavaram Fisherfolk Union)">
+                            <input type="text" class="form-control" id="rep-name" required
+                                placeholder="e.g. Ramesh K. (Pichavaram Fisherfolk Union)">
                         </div>
                         <div class="form-group">
                             <label>Target Mangrove / Seagrass Plot</label>
@@ -1313,7 +1576,8 @@
                         </div>
                         <div class="form-group">
                             <label>Observation Details & Landmark</label>
-                            <textarea class="form-control" id="rep-desc" required placeholder="Describe canopy density, tidal water clarity, or any observed disturbance near GPS coordinates..."></textarea>
+                            <textarea class="form-control" id="rep-desc" required
+                                placeholder="Describe canopy density, tidal water clarity, or any observed disturbance near GPS coordinates..."></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" style="width: 100%;">
                             📡 Submit Geotagged Field Report to Registry
@@ -1365,15 +1629,18 @@
                 </div>
                 <div class="form-group">
                     <label>Amount to Offset (Tonnes $CO_2e$)</label>
-                    <input type="number" class="form-control" id="retire-amount" step="0.1" min="0.1" max="100" value="5.0" required>
+                    <input type="number" class="form-control" id="retire-amount" step="0.1" min="0.1" max="100"
+                        value="5.0" required>
                 </div>
                 <div class="form-group">
                     <label>Corporate Beneficiary Entity</label>
-                    <input type="text" class="form-control" id="retire-beneficiary" placeholder="e.g. GreenTech India Pvt Ltd" required>
+                    <input type="text" class="form-control" id="retire-beneficiary"
+                        placeholder="e.g. GreenTech India Pvt Ltd" required>
                 </div>
                 <div class="form-group">
                     <label>Offset Purpose / Scope</label>
-                    <input type="text" class="form-control" id="retire-reason" placeholder="e.g. Scope 1 & 2 Emissions Neutralization Q1 2025" required>
+                    <input type="text" class="form-control" id="retire-reason"
+                        placeholder="e.g. Scope 1 & 2 Emissions Neutralization Q1 2025" required>
                 </div>
                 <button type="submit" class="btn btn-success" style="width: 100%; margin-top: 10px;">
                     🔥 Permanently Burn & Generate Certificate
@@ -1401,7 +1668,8 @@
                 </div>
                 <div class="form-group">
                     <label>Transfer Amount (Tonnes $CO_2e$)</label>
-                    <input type="number" class="form-control" id="transfer-amount" step="0.1" min="0.1" value="5.0" required>
+                    <input type="number" class="form-control" id="transfer-amount" step="0.1" min="0.1" value="5.0"
+                        required>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
                     ⛓️ Execute On-Chain Transfer
@@ -1415,29 +1683,36 @@
         <div class="modal-content" style="max-width: 600px;">
             <div class="cert-box">
                 <div class="cert-seal">🌿</div>
-                <h2 style="font-size: 22px; color: var(--accent-cyan); margin-bottom: 4px;">Official Certificate of Carbon Retirement</h2>
-                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">TIDE Living Carbon Registry — Verra VM0007 Standard</div>
-                
+                <h2 style="font-size: 22px; color: #1d4ed8; margin-bottom: 4px;">Official Certificate of
+                    Carbon Retirement</h2>
+                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">TIDE Living Carbon Registry
+                    — Verra VM0007 Standard</div>
+
                 <div style="font-size: 14px; margin-bottom: 12px;">This certifies that</div>
-                <div style="font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 12px;" id="cert-beneficiary-text">
+                <div style="font-size: 20px; font-weight: 700; color: #1e3a5f; margin-bottom: 12px;"
+                    id="cert-beneficiary-text">
                     GreenTech India Pvt Ltd
                 </div>
                 <div style="font-size: 14px; margin-bottom: 14px;">has permanently retired and neutralized</div>
-                
-                <div style="font-size: 32px; font-weight: 800; color: var(--accent-green); margin-bottom: 14px;" id="cert-amount-text">
+
+                <div style="font-size: 32px; font-weight: 800; color: var(--accent-green); margin-bottom: 14px;"
+                    id="cert-amount-text">
                     5.00 tCO₂e
                 </div>
-                
-                <div style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 16px;" id="cert-reason-text">
+
+                <div style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 16px;"
+                    id="cert-reason-text">
                     Scope 1 & 2 Emissions Neutralization Q1 2025
                 </div>
 
-                <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between;">
+                <div
+                    style="border-top: 1px solid rgba(59,130,246,0.2); padding-top: 12px; font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between;">
                     <span>Certificate ID: <strong class="code-pill" id="cert-id-text">CERT-TIDE-001</strong></span>
                     <span>Status: <strong style="color: var(--accent-green);">IMMUTABLE</strong></span>
                 </div>
             </div>
-            <button class="btn btn-secondary" style="width: 100%;" onclick="closeModal('modal-cert')">Close Certificate</button>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="closeModal('modal-cert')">Close
+                Certificate</button>
         </div>
     </div>
 
@@ -1451,13 +1726,17 @@
             <form onsubmit="handleThresholdSubmit(event)">
                 <div class="form-group">
                     <label>Mint Eligibility Threshold (%)</label>
-                    <input type="number" class="form-control" id="cfg-mint" min="50" max="100" step="1" value="85" required>
-                    <small style="color: var(--text-muted); font-size: 11px;">MRV Score ≥ this triggers living credit minting approval.</small>
+                    <input type="number" class="form-control" id="cfg-mint" min="50" max="100" step="1" value="85"
+                        required>
+                    <small style="color: var(--text-muted); font-size: 11px;">MRV Score ≥ this triggers living credit
+                        minting approval.</small>
                 </div>
                 <div class="form-group">
                     <label>Automated Freeze Trigger (%)</label>
-                    <input type="number" class="form-control" id="cfg-freeze" min="10" max="80" step="1" value="60" required>
-                    <small style="color: var(--text-muted); font-size: 11px;">MRV Score < this immediately locks living credit transfers.</small>
+                    <input type="number" class="form-control" id="cfg-freeze" min="10" max="80" step="1" value="60"
+                        required>
+                    <small style="color: var(--text-muted); font-size: 11px;">MRV Score < this immediately locks living
+                            credit transfers.</small>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
                     Save Regulatory Policy
@@ -1480,16 +1759,19 @@
                 </div>
                 <div class="form-group">
                     <label>Project Name</label>
-                    <input type="text" class="form-control" id="new-plot-name" required placeholder="e.g. Mahanadi Delta Mangrove Corridor">
+                    <input type="text" class="form-control" id="new-plot-name" required
+                        placeholder="e.g. Mahanadi Delta Mangrove Corridor">
                 </div>
                 <div class="grid-2" style="margin-bottom: 0;">
                     <div class="form-group">
                         <label>Latitude (°N)</label>
-                        <input type="number" step="0.001" class="form-control" id="new-plot-lat" required value="20.296">
+                        <input type="number" step="0.001" class="form-control" id="new-plot-lat" required
+                            value="20.296">
                     </div>
                     <div class="form-group">
                         <label>Longitude (°E)</label>
-                        <input type="number" step="0.001" class="form-control" id="new-plot-lng" required value="86.715">
+                        <input type="number" step="0.001" class="form-control" id="new-plot-lng" required
+                            value="86.715">
                     </div>
                 </div>
                 <div class="grid-2" style="margin-bottom: 0;">
@@ -1517,12 +1799,170 @@
         </div>
     </div>
 
+    <!-- ── LOGIN MODAL HTML ─────────────────────────────────────────── -->
+    <div class="login-modal-backdrop" id="login-modal">
+        <div class="login-box" id="login-box">
+            <div class="login-header" id="login-modal-header">
+                <div class="login-icon" id="login-modal-icon">🏛️</div>
+                <h2 id="login-modal-title">Government / Admin Login</h2>
+                <p id="login-modal-subtitle">Registry Authority Portal</p>
+            </div>
+            <div class="login-body">
+                <div class="login-cred-hint">
+                    <strong>🔑 Demo Credentials</strong>
+                    <div class="cred-row">
+                        <span>Email:</span>
+                        <span class="cred-val" id="hint-email" title="Click to copy"></span>
+                    </div>
+                    <div class="cred-row" style="margin-bottom:0;">
+                        <span>Password:</span>
+                        <span class="cred-val" id="hint-password" title="Click to copy"></span>
+                    </div>
+                </div>
+                <div class="login-error" id="login-error-msg">Incorrect credentials. Please try again.</div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-control" id="login-email" autocomplete="username"
+                        placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" id="login-password" autocomplete="current-password"
+                        placeholder="Enter your password" onkeydown="if(event.key==='Enter') submitLogin()">
+                </div>
+                <button class="btn-login" id="btn-login-submit" onclick="submitLogin()">Sign In →</button>
+                <div class="login-cancel" onclick="closeLoginModal()">Cancel — go back to portal selection</div>
+            </div>
+        </div>
+    </div>
+
     <!-- ── Core Frontend JavaScript Logic ───────────────────────────── -->
     <script>
         let currentRole = 'portal_select';
         let latestDashboardData = null;
         let lastEstimatedLower = 32.1;
         let lastEstimatedCO2 = 42.0;
+        let pendingLoginRole = null;
+        let loggedInRole = null;  // tracks which role is currently authenticated
+
+        // ── Demo Credentials Store ─────────────────────────────────────
+        const DEMO_USERS = {
+            admin: {
+                email: 'admin@tide.gov.in',
+                password: 'TIDE@Admin2025',
+                displayName: 'Dr. Ananya Krishnan (Registry Admin)',
+                icon: '🏛️',
+                title: 'Government / Admin Login',
+                subtitle: 'Registry Authority Portal',
+                gradient: 'var(--gradient-purple)'
+            },
+            project_owner: {
+                email: 'ravi.kumar@pichavaram.in',
+                password: 'Developer@2025',
+                displayName: 'Ravi Kumar (Project Developer)',
+                icon: '🌿',
+                title: 'Project Developer Login',
+                subtitle: 'Field Officer & Carbon Plot Manager',
+                gradient: 'var(--gradient-emerald)'
+            },
+            buyer: {
+                email: 'esg@greentech-india.com',
+                password: 'Buyer@ESG2025',
+                displayName: 'Priya Mehta (ESG Buyer)',
+                icon: '💼',
+                title: 'ESG Buyer Login',
+                subtitle: 'Carbon Credit Marketplace',
+                gradient: 'var(--gradient-ocean)'
+            },
+            community: {
+                email: 'selvam@pichavaram-fisherfolk.org',
+                password: 'Community@2025',
+                displayName: 'M. Selvam (Field Watcher)',
+                icon: '👥',
+                title: 'Community Reporter Login',
+                subtitle: 'Fisherfolk & Field Warden Portal',
+                gradient: 'var(--gradient-amber)'
+            }
+        };
+
+        // ── Login Modal Logic ──────────────────────────────────────────
+        function openLoginModal(role) {
+            const user = DEMO_USERS[role];
+            if (!user) return;
+            pendingLoginRole = role;
+
+            // Apply role-specific header gradient
+            const header = document.getElementById('login-modal-header');
+            header.style.background = user.gradient.replace('var(', '').replace(')', '');
+            // Use inline style so CSS var resolves
+            header.style.background = `linear-gradient(135deg, ${role === 'admin' ? '#7c3aed, #4f46e5' : role === 'project_owner' ? '#059669, #047857' : role === 'buyer' ? '#0284c7, #3b82f6' : '#d97706, #b45309'})`;
+
+            document.getElementById('login-modal-icon').textContent = user.icon;
+            document.getElementById('login-modal-title').textContent = user.title;
+            document.getElementById('login-modal-subtitle').textContent = user.subtitle;
+            document.getElementById('hint-email').textContent = user.email;
+            document.getElementById('hint-password').textContent = user.password;
+            document.getElementById('login-email').value = user.email;
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-error-msg').classList.remove('visible');
+
+            document.getElementById('login-modal').classList.add('active');
+            setTimeout(() => document.getElementById('login-password').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.remove('active');
+            pendingLoginRole = null;
+        }
+
+        function submitLogin() {
+            const role = pendingLoginRole;
+            const user = DEMO_USERS[role];
+            const emailVal = document.getElementById('login-email').value.trim();
+            const passVal = document.getElementById('login-password').value;
+            const errEl = document.getElementById('login-error-msg');
+            const btn = document.getElementById('btn-login-submit');
+
+            if (emailVal !== user.email || passVal !== user.password) {
+                errEl.classList.add('visible');
+                document.getElementById('login-password').value = '';
+                document.getElementById('login-password').focus();
+                return;
+            }
+
+            // Animate button
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = 'Sign In →';
+                btn.disabled = false;
+                closeLoginModal();
+                loggedInRole = role;  // mark this role as authenticated
+                // Show logged-in user tag
+                document.getElementById('logged-in-user-name').textContent = '👤 ' + user.displayName.split(' (')[0];
+                document.getElementById('logged-in-user-tag').style.display = 'flex';
+                switchRole(role);
+            }, 600);
+        }
+
+        function handleLogout() {
+            loggedInRole = null;
+            document.getElementById('logged-in-user-tag').style.display = 'none';
+            switchRole('portal_select');
+        }
+
+        // navTabLogin: called by navbar tabs — requires login unless already authenticated to that role
+        function navTabLogin(role) {
+            if (loggedInRole === role) {
+                // Already authenticated for this role — switch directly
+                switchRole(role);
+            } else {
+                // Need to login (also logs out the previous role first)
+                loggedInRole = null;
+                document.getElementById('logged-in-user-tag').style.display = 'none';
+                openLoginModal(role);
+            }
+        }
 
         // ── API Fetch Helper ──────────────────────────────────────────
         async function fetchAPI(endpoint, options = {}) {
@@ -1540,7 +1980,7 @@
         // ── Role & View Switcher ───────────────────────────────────────
         function switchRole(role) {
             currentRole = role;
-            
+
             // Update tabs
             document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
             const activeTab = document.getElementById(`tab-${role}`);
@@ -1635,7 +2075,7 @@
             } else {
                 repBody.innerHTML = reports.map(r => `
                     <tr>
-                        <td>${new Date(r.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</td>
+                        <td>${new Date(r.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
                         <td>${r.plot_id}</td>
                         <td><strong>${r.submitter}</strong></td>
                         <td>${r.description}</td>
@@ -1670,7 +2110,7 @@
             if (obs.length) {
                 obsBody.innerHTML = obs.slice(0, 6).map(o => `
                     <tr>
-                        <td>${new Date(o.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</td>
+                        <td>${new Date(o.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
                         <td><strong>${o.ndvi || '—'}</strong></td>
                         <td>${o.salinity || '—'} ppt</td>
                         <td>${o.temperature || '—'} °C</td>
@@ -1686,7 +2126,7 @@
         function renderBuyerView(data) {
             const grid = document.getElementById('buyer-market-grid');
             const credits = data.credits || [];
-            
+
             if (!credits.length) {
                 grid.innerHTML = '<p style="color: var(--text-muted);">No credits available for trading.</p>';
             } else {
@@ -1703,9 +2143,9 @@
                                 <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 14px;">
                                     Verified Living Blue Carbon Batch #${c.id}
                                 </p>
-                                <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+                                <div style="background: rgba(0,0,0,0.04); padding: 12px; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--border-color);">
                                     <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
-                                        <span style="color: var(--text-muted);">Creditable Tonnes ($C_{lower}$):</span>
+                                        <span style="color: var(--text-muted);">Creditable Tonnes (C<sub>lower</sub>):</span>
                                         <strong style="color: var(--accent-green); font-size: 16px;">${c.lower_bound} tCO₂e</strong>
                                     </div>
                                     <div style="display: flex; justify-content: space-between; font-size: 12px;">
@@ -1757,7 +2197,7 @@
                 feed.innerHTML = '<p style="color: var(--text-muted); font-size: 13px;">No field reports submitted yet.</p>';
             } else {
                 feed.innerHTML = reports.map(r => `
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px;">
+                    <div style="background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                             <strong style="font-size: 13px; color: var(--accent-cyan);">${r.submitter}</strong>
                             ${renderBadge(r.status)}
@@ -2020,7 +2460,7 @@
 
         // ── 6-Scene Live Demo Script Runner ─────────────────────────────
         async function runDemoScene(sceneNum) {
-            switch(sceneNum) {
+            switch (sceneNum) {
                 case 1:
                     switchRole('project_owner');
                     document.getElementById('dev-ndvi-slider').value = 0.42;
@@ -2072,4 +2512,5 @@
         });
     </script>
 </body>
+
 </html>
